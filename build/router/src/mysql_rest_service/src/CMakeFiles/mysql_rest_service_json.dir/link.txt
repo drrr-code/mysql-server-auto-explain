@@ -1,2 +1,0 @@
-/usr/bin/ar qc ../../../../archive_output_directory/libmysql_rest_service_json.a CMakeFiles/mysql_rest_service_json.dir/mrs/json/response_json_template.cc.o CMakeFiles/mysql_rest_service_json.dir/mrs/json/json_template_factory.cc.o CMakeFiles/mysql_rest_service_json.dir/mrs/json/json_template_unnest.cc.o CMakeFiles/mysql_rest_service_json.dir/mrs/json/json_template_nest.cc.o CMakeFiles/mysql_rest_service_json.dir/mrs/json/json_template_nest_without_outparams.cc.o
-/usr/bin/ranlib ../../../../archive_output_directory/libmysql_rest_service_json.a

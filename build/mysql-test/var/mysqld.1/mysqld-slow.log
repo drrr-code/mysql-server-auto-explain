@@ -1,3 +1,0 @@
-/home/dingr/program/mysql-server-auto-explain-trunk/build/runtime_output_directory/mysqld, Version: 9.5.0 (Source distribution). started with:
-Tcp port: 13000  Unix socket: /home/dingr/program/mysql-server-auto-explain-trunk/build/mysql-test/var/tmp/mysqld.1.sock
-Time                 Id Command    Argument

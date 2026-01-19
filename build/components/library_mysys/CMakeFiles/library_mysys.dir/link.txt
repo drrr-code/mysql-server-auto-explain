@@ -1,2 +1,0 @@
-/usr/bin/ar qc liblibrary_mysys.a CMakeFiles/library_mysys.dir/my_memory.cc.o CMakeFiles/library_mysys.dir/my_hex_tools.cc.o CMakeFiles/library_mysys.dir/my_base64_encode.cc.o CMakeFiles/library_mysys.dir/option_tracker_usage.cc.o CMakeFiles/library_mysys.dir/my_system.cc.o CMakeFiles/library_mysys.dir/my_system_api/my_system_api_cgroup.cc.o CMakeFiles/library_mysys.dir/my_system_api/my_system_api_common.cc.o CMakeFiles/library_mysys.dir/my_system_api/my_system_api_linux.cc.o
-/usr/bin/ranlib liblibrary_mysys.a

@@ -1,2 +1,0 @@
-/usr/bin/ar qc librouting_guidelines-static.a "CMakeFiles/routing_guidelines-objects.dir/parser.cc.o" "CMakeFiles/routing_guidelines-objects.dir/rules_parser.cc.o" "CMakeFiles/routing_guidelines-objects.dir/rpn.cc.o" "CMakeFiles/routing_guidelines-objects.dir/routing_guidelines.cc.o" "CMakeFiles/routing_guidelines-objects.dir/utils.cc.o"
-/usr/bin/ranlib librouting_guidelines-static.a
