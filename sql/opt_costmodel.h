@@ -40,10 +40,6 @@
 
   The methods using these constants scale them by IO_BLOCK_READ_COST.
 */
-constexpr const double DISK_SEEK_BASE_COST{0.9};
-constexpr const int BLOCKS_IN_AVG_SEEK{128};
-constexpr const double DISK_SEEK_PROP_COST{0.1 / BLOCKS_IN_AVG_SEEK};
-
 struct TABLE;
 
 /**
@@ -357,7 +353,7 @@ class Cost_model_table {
   double disk_seek_base_cost() const {
     assert(m_initialized);
 
-    return DISK_SEEK_BASE_COST * io_block_read_cost(1.0);
+    return m_se_cost_constants->disk_seek_base_cost() * io_block_read_cost(1.0);
   }
 
  private:
@@ -372,7 +368,9 @@ class Cost_model_table {
   */
 
   double disk_seek_prop_cost() const {
-    return DISK_SEEK_PROP_COST * io_block_read_cost(1.0);
+    assert(m_initialized);
+    const double blocks = m_se_cost_constants->blocks_in_avg_seek();
+    return (0.1 / blocks) * io_block_read_cost(1.0);
   }
 
  public:

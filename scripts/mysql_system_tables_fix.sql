@@ -1259,6 +1259,8 @@ SET @str = CONCAT("ALTER TABLE mysql.engine_cost ", @op,
     (CASE cost_name
        WHEN 'io_block_read_cost' THEN 1.0
        WHEN 'memory_block_read_cost' THEN 0.25
+       WHEN 'disk_seek_base_cost' THEN 0.9
+       WHEN 'blocks_in_avg_seek' THEN 128.0
        ELSE NULL
      END) VIRTUAL");
 PREPARE stmt FROM @str;

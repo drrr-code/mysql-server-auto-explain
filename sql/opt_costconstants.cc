@@ -120,6 +120,20 @@ cost_constant_error SE_cost_constants::set(const LEX_CSTRING &name,
                       value, default_value);
     return COST_CONSTANT_OK;
   }
+  // DISK_SEEK_BASE_COST
+  if (my_strcasecmp(&my_charset_utf8mb3_general_ci, "DISK_SEEK_BASE_COST",
+                    name.str) == 0) {
+    update_cost_value(&m_disk_seek_base_cost, &m_disk_seek_base_cost_default,
+                      value, default_value);
+    return COST_CONSTANT_OK;
+  }
+  // BLOCKS_IN_AVG_SEEK
+  if (my_strcasecmp(&my_charset_utf8mb3_general_ci, "BLOCKS_IN_AVG_SEEK",
+                    name.str) == 0) {
+    update_cost_value(&m_blocks_in_avg_seek, &m_blocks_in_avg_seek_default,
+                      value, default_value);
+    return COST_CONSTANT_OK;
+  }
 
   return UNKNOWN_COST_NAME;  // Cost constant does not exist
 }

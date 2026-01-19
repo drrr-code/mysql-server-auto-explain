@@ -566,6 +566,8 @@ SET @cmd = "CREATE TABLE IF NOT EXISTS engine_cost (
     (CASE cost_name
        WHEN 'io_block_read_cost' THEN 1.0
        WHEN 'memory_block_read_cost' THEN 0.25
+       WHEN 'disk_seek_base_cost' THEN 0.9
+       WHEN 'blocks_in_avg_seek' THEN 128.0
        ELSE NULL
      END) VIRTUAL,
   PRIMARY KEY (cost_name, engine_name, device_type)
@@ -578,7 +580,9 @@ DROP PREPARE stmt;
 
 INSERT IGNORE INTO engine_cost(engine_name, device_type, cost_name) VALUES
   ("default", 0, "memory_block_read_cost"),
-  ("default", 0, "io_block_read_cost");
+  ("default", 0, "io_block_read_cost"),
+  ("default", 0, "disk_seek_base_cost"),
+  ("default", 0, "blocks_in_avg_seek");
 
 
 SET @cmd = "CREATE TABLE IF NOT EXISTS proxies_priv (Host char(255) CHARACTER SET ASCII DEFAULT '' NOT NULL, User char(32) binary DEFAULT '' NOT NULL, Proxied_host char(255) CHARACTER SET ASCII DEFAULT '' NOT NULL, Proxied_user char(32) binary DEFAULT '' NOT NULL, With_grant BOOL DEFAULT 0 NOT NULL, Grantor varchar(288) DEFAULT '' NOT NULL, Timestamp timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP, PRIMARY KEY Host (Host,User,Proxied_host,Proxied_user), KEY Grantor (Grantor) ) engine=InnoDB STATS_PERSISTENT=0 CHARACTER SET utf8mb3 COLLATE utf8mb3_bin comment='User proxy privileges' ROW_FORMAT=DYNAMIC TABLESPACE=mysql";

@@ -1,0 +1,16 @@
+#IncludeRegexLine: ^[ 	]*[#%][ 	]*(include|import)[ 	]*[<"]([^">]+)([">])
+
+#IncludeRegexScan: ^.*$
+
+#IncludeRegexComplain: ^$
+
+#IncludeRegexTransform: 
+
+/home/dingr/program/mysql-server-auto-explain-trunk/extra/zstd/zstd-1.5.7/lib/common/portability_macros.h
+cet.h
+-
+
+/home/dingr/program/mysql-server-auto-explain-trunk/extra/zstd/zstd-1.5.7/lib/decompress/huf_decompress_amd64.S
+../common/portability_macros.h
+/home/dingr/program/mysql-server-auto-explain-trunk/extra/zstd/zstd-1.5.7/lib/common/portability_macros.h
+

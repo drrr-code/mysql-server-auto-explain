@@ -221,11 +221,15 @@ class SE_cost_constants {
   */
   SE_cost_constants(Optimizer optimizer)
       : m_memory_block_read_cost_default(true),
-        m_io_block_read_cost_default(true) {
+        m_io_block_read_cost_default(true),
+        m_disk_seek_base_cost_default(true),
+        m_blocks_in_avg_seek_default(true) {
     switch (optimizer) {
       case Optimizer::kOriginal:
         m_io_block_read_cost = 1.0;
         m_memory_block_read_cost = 0.25;
+        m_disk_seek_base_cost = 0.9;
+        m_blocks_in_avg_seek = 128.0;
         break;
       // The hypergraph cost constants here are deprecated. Where possible, the
       // hypergraph optimizer should use constants calibrated for specific
@@ -235,6 +239,8 @@ class SE_cost_constants {
       case Optimizer::kHypergraph:
         m_io_block_read_cost = 1.0 / kUnitCostInMicroseconds;
         m_memory_block_read_cost = 0.25 / kUnitCostInMicroseconds;
+        m_disk_seek_base_cost = 0.9 / kUnitCostInMicroseconds;
+        m_blocks_in_avg_seek = 128.0;
         break;
     }
   }
@@ -252,6 +258,18 @@ class SE_cost_constants {
   */
 
   double io_block_read_cost() const { return m_io_block_read_cost; }
+
+  /**
+    Base cost of a disk seek operation (corresponds to half rotation time).
+  */
+
+  double disk_seek_base_cost() const { return m_disk_seek_base_cost; }
+
+  /**
+    Average number of blocks in a seek distance.
+  */
+
+  double blocks_in_avg_seek() const { return m_blocks_in_avg_seek; }
 
  protected:
   /**
@@ -331,11 +349,23 @@ class SE_cost_constants {
   /// Cost constant for reading a random disk block.
   double m_io_block_read_cost;
 
+  /// Cost constant for the base cost of a disk seek operation
+  double m_disk_seek_base_cost;
+
+  /// Average number of blocks in a seek distance
+  double m_blocks_in_avg_seek;
+
   /// Whether the memory_block_read_cost is a default value or not
   bool m_memory_block_read_cost_default;
 
   /// Whether the io_block_read_cost is a default value or not
   bool m_io_block_read_cost_default;
+
+  /// Whether the disk_seek_base_cost is a default value or not
+  bool m_disk_seek_base_cost_default;
+
+  /// Whether the blocks_in_avg_seek is a default value or not
+  bool m_blocks_in_avg_seek_default;
 };
 
 /**

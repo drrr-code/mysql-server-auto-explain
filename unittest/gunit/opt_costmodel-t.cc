@@ -179,9 +179,9 @@ TEST_F(CostModelTest, CostModelTable) {
   EXPECT_EQ(cm.page_read_cost_index(key, blocks),
             blocks * cm.page_read_cost_index(key, 1.0));
 
-  // Test disk seek base cost
+  // Test disk seek base cost (default value is 0.9)
   EXPECT_EQ(cm.disk_seek_base_cost(),
-            DISK_SEEK_BASE_COST * cm.io_block_read_cost(1.0));
+            0.9 * cm.io_block_read_cost(1.0));
 
   // Test disk seek cost
   EXPECT_GT(cm.disk_seek_cost(2.0), cm.disk_seek_cost(1.0));

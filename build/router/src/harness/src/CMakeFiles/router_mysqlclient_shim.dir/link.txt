@@ -1,0 +1,2 @@
+/usr/bin/ar qc ../../../../archive_output_directory/librouter_mysqlclient_shim.a CMakeFiles/router_mysqlclient_shim_objlib.dir/router_mysqlclient_exports.cc.o
+/usr/bin/ranlib ../../../../archive_output_directory/librouter_mysqlclient_shim.a

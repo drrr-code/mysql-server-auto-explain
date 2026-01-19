@@ -1,0 +1,1 @@
+cd /home/dingr/program/mysql-server-auto-explain-trunk/build && '/opt/cmake/bin/cpack' -G TGZ --config CPackConfig.cmake

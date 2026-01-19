@@ -1,0 +1,8 @@
+Suspicious lines from /home/dingr/program/mysql-server-auto-explain-trunk/build/mysql-test/var/log/mysqld.1.err
+2026-01-19T03:27:05.847189Z 0 [Warning] [MY-013711] [Server] Manifest file '/home/dingr/program/mysql-server-auto-explain-trunk/build/runtime_output_directory/mysqld.my' is not read-only. For better security, please make sure that the file is read-only.
+2026-01-19T03:27:05.848136Z 0 [Warning] [MY-010099] [Server] Insecure configuration for --secure-file-priv: Data directory is accessible through --secure-file-priv. Consider choosing a different directory.
+2026-01-19T03:27:05.848140Z 0 [Warning] [MY-010101] [Server] Insecure configuration for --secure-file-priv: Location is accessible to all OS users. Consider choosing a different directory.
+2026-01-19T03:27:05.858899Z 0 [Warning] [MY-010075] [Server] No existing UUID has been found, so we assume that this is the first time that this server has been started. Generating a new UUID: ba96d634-f4e6-11f0-84f6-7a28652e9e28.
+2026-01-19T03:27:07.175953Z 0 [Warning] [MY-010068] [Server] CA certificate /home/dingr/program/mysql-server-auto-explain-trunk/mysql-test/std_data/cacert.pem is self signed.
+2026-01-19T03:27:07.184494Z 0 [Warning] [MY-000067] [Server] unknown variable 'loose-mysqlx-ssl=DISABLED'.
+2026-01-19T03:27:07.184526Z 0 [Warning] [MY-000067] [Server] unknown variable 'loose-debug-sync-timeout=600'.

@@ -12,6 +12,8 @@ let $disk_temptable_create_cost= 20;
 let $disk_temptable_row_cost= 0.5;
 let $memory_block_read_cost= 0.25;
 let $io_block_read_cost= 1.0;
+let $disk_seek_base_cost= 0.9;
+let $blocks_in_avg_seek= 128.0;
 
 SET GLOBAL explain_json_format_version = 1;
 
@@ -265,6 +267,47 @@ SET cost_value=DEFAULT;
 
 UPDATE mysql.engine_cost
 SET cost_value=DEFAULT;
+
+FLUSH OPTIMIZER_COSTS;
+
+--echo #
+--echo # Test disk_seek_base_cost and blocks_in_avg_seek cost constants
+--echo #
+
+# Verify default values for new cost constants
+SELECT cost_name, cost_value, default_value
+FROM mysql.engine_cost
+WHERE cost_name IN ('disk_seek_base_cost', 'blocks_in_avg_seek')
+ORDER BY cost_name;
+
+# Test updating disk_seek_base_cost
+eval UPDATE mysql.engine_cost
+     SET cost_value=$disk_seek_base_cost * 2
+     WHERE cost_name='disk_seek_base_cost';
+
+# Test updating blocks_in_avg_seek
+eval UPDATE mysql.engine_cost
+     SET cost_value=$blocks_in_avg_seek * 2
+     WHERE cost_name='blocks_in_avg_seek';
+
+# Verify the updated values
+SELECT cost_name, cost_value
+FROM mysql.engine_cost
+WHERE cost_name IN ('disk_seek_base_cost', 'blocks_in_avg_seek')
+ORDER BY cost_name;
+
+FLUSH OPTIMIZER_COSTS;
+
+# Reset to default values
+UPDATE mysql.engine_cost
+SET cost_value=DEFAULT
+WHERE cost_name IN ('disk_seek_base_cost', 'blocks_in_avg_seek');
+
+# Verify reset
+SELECT cost_name, cost_value, default_value
+FROM mysql.engine_cost
+WHERE cost_name IN ('disk_seek_base_cost', 'blocks_in_avg_seek')
+ORDER BY cost_name;
 
 FLUSH OPTIMIZER_COSTS;
 
