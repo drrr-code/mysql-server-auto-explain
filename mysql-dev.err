@@ -1,0 +1,12 @@
+2026-01-20T08:24:36.916288Z 0 [System] [MY-015015] [Server] MySQL Server - start.
+2026-01-20T08:24:37.095345Z 0 [System] [MY-010116] [Server] /home/dyl/mysql-server/build/runtime_output_directory/mysqld (mysqld 9.5.0) starting as process 58223
+2026-01-20T08:24:37.095354Z 0 [System] [MY-015590] [Server] MySQL Server has access to 8 logical CPUs.
+2026-01-20T08:24:37.095368Z 0 [System] [MY-015590] [Server] MySQL Server has access to 33659703296 bytes of physical memory.
+2026-01-20T08:24:37.095392Z 0 [ERROR] [MY-010338] [Server] Can't find error-message file '/home/dyl/mysql-server/share/english/errmsg.sys'. Check error-message file location and 'lc-messages-dir' configuration directive.
+2026-01-20T08:24:37.106883Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2026-01-20T08:24:37.506025Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+2026-01-20T08:24:37.835339Z 0 [Warning] [MY-013829] [Server] Missing data directory for ICU regular expressions: /home/dyl/mysql-server/lib/private/.
+2026-01-20T08:24:37.839084Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.
+2026-01-20T08:24:37.839117Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.
+2026-01-20T08:24:37.874634Z 0 [System] [MY-010931] [Server] /home/dyl/mysql-server/build/runtime_output_directory/mysqld: ready for connections. Version: '9.5.0'  socket: '/tmp/mysql-dev.sock'  port: 3307  Source distribution.
+2026-01-20T08:24:37.874766Z 0 [System] [MY-011323] [Server] X Plugin ready for connections. Bind-address: '::' port: 33060, socket: /tmp/mysqlx.sock
